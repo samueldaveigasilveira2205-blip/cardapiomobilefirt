@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finalização de Pedido - SNACK BAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#feb700",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline": "#8f6f6e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-surface": "#313030",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#bb162c",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#271900",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary-fixed-variant": "#753400",
+                    "primary": "#b7122a",
+                    "on-secondary-container": "#6b4b00",
+                    "inverse-primary": "#ffb3b1",
+                    "secondary-fixed": "#ffdea8",
+                    "on-primary-container": "#fffbff",
+                    "outline-variant": "#e4bebc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-high": "#eae7e7",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed-variant": "#92001c",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary": "#7c5800",
+                    "on-tertiary-fixed": "#321200",
+                    "tertiary-fixed": "#ffdbc8",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed-dim": "#ffba20",
+                    "primary-container": "#db313f",
+                    "tertiary-container": "#bb5800",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface": "#1c1b1b",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed-dim": "#ffb68b",
+                    "tertiary": "#954500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "4px",
+                    "container-max": "1200px",
+                    "sm": "16px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "price-display": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "price-display": ["22px", {"lineHeight": "22px", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #fcf9f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .checkout-card {
+            box-shadow: 0 8px 24px rgba(26, 26, 26, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #b7122a !important;
+            ring: 0;
+        }
+        .active-tab {
+            background-color: #db313f;
+            color: #ffffff;
+        }
+        .whatsapp-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .whatsapp-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface pb-32">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-md py-sm w-full fixed top-0 z-50 bg-surface shadow-sm">
+<button class="p-2 hover:bg-surface-container-high transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary tracking-tighter">SNACK BAR</h1>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<main class="mt-20 px-gutter max-w-lg mx-auto">
+<!-- Title -->
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Finalizar Pedido</h2>
+<p class="font-body-md text-on-surface-variant">Preencha os dados para enviarmos seu pedido.</p>
+</div>
+<form class="space-y-lg" id="checkout-form">
+<!-- Personal Info Section -->
+<section class="bg-surface p-md rounded-xl checkout-card space-y-md">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">person</span>
+<h3 class="font-headline-sm text-headline-sm">Seus Dados</h3>
+</div>
+<div class="space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">Nome Completo</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="Como devemos te chamar?" type="text"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">WhatsApp</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="(00) 00000-0000" type="tel"/>
+</div>
+</section>
+<!-- Delivery Method -->
+<section class="bg-surface p-md rounded-xl checkout-card space-y-md">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h3 class="font-headline-sm text-headline-sm">Entrega ou Retirada?</h3>
+</div>
+<div class="flex p-1 bg-surface-container-high rounded-full overflow-hidden">
+<button class="flex-1 py-3 px-4 rounded-full font-label-lg transition-all active-tab" id="delivery-tab" onclick="setMethod('delivery')" type="button">
+                        Entrega
+                    </button>
+<button class="flex-1 py-3 px-4 rounded-full font-label-lg transition-all text-on-surface-variant" id="pickup-tab" onclick="setMethod('pickup')" type="button">
+                        Retirada
+                    </button>
+</div>
+<!-- Address Fields (Conditional) -->
+<div class="space-y-md pt-2" id="address-fields">
+<div class="grid grid-cols-4 gap-md">
+<div class="col-span-3 space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">Rua / Logradouro</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="Nome da rua" type="text"/>
+</div>
+<div class="col-span-1 space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">Nº</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="123" type="text"/>
+</div>
+</div>
+<div class="space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">Bairro</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="Seu bairro" type="text"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-lg text-label-lg text-on-surface-variant px-1">Complemento</label>
+<input class="w-full p-md bg-surface-container-low border-2 border-outline-variant rounded-xl font-body-md" placeholder="Apto, Bloco, Ponto de ref." type="text"/>
+</div>
+</div>
+<!-- Map Preview (Aesthetic) -->
+<div class="w-full h-32 rounded-xl overflow-hidden mt-md" id="map-preview">
+<div class="w-full h-full bg-surface-container-highest" data-alt="A clean, minimalist vector map illustration of an urban city neighborhood in São Paulo, featuring soft pastel colors, simple line street layouts, and a single red location pin. The aesthetic is modern and flat, utilizing the brand's white and red palette to guide the eye." data-location="São Paulo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZvTTDphD9a-k-OHypuXY5Yd7oMbmI5AkEhl2dAj4a7GDEjqxuai55OHlJ26sf8uG8FwaZ9c_lFv0FLS1kKUoYqYDyuAQ0WNOPplRy-OMEA2aIPPmhj7BiwG3HvpdoJVqcoiTyT7P8ByobxlKeul1BaitDsbVX6qLjBIJpHITQ5lgC5EBHITlmTjUZof5OMdP-DMknEsFKAogl8aOCUFBjrsBSZEtovbpdnRs4-sasN0-MtqAhhQVvjQ')"></div>
+</div>
+</section>
+<!-- Payment Method -->
+<section class="bg-surface p-md rounded-xl checkout-card space-y-md">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+<h3 class="font-headline-sm text-headline-sm">Forma de Pagamento</h3>
+</div>
+<div class="space-y-sm">
+<label class="flex items-center p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors group has-[:checked]:border-primary has-[:checked]:bg-primary-fixed/20">
+<input checked="" class="hidden" name="payment" type="radio" value="pix"/>
+<span class="material-symbols-outlined text-primary mr-md">qr_code_2</span>
+<div class="flex-1">
+<p class="font-label-lg text-on-surface">Pix</p>
+<p class="text-xs text-on-surface-variant">Pagamento instantâneo</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-has-[:checked]:opacity-100">check_circle</span>
+</label>
+<label class="flex items-center p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors group has-[:checked]:border-primary has-[:checked]:bg-primary-fixed/20">
+<input class="hidden" name="payment" type="radio" value="card"/>
+<span class="material-symbols-outlined text-primary mr-md">credit_card</span>
+<div class="flex-1">
+<p class="font-label-lg text-on-surface">Cartão (Maquininha)</p>
+<p class="text-xs text-on-surface-variant">Crédito ou Débito na entrega</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-has-[:checked]:opacity-100">check_circle</span>
+</label>
+<label class="flex items-center p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors group has-[:checked]:border-primary has-[:checked]:bg-primary-fixed/20">
+<input class="hidden" name="payment" type="radio" value="cash"/>
+<span class="material-symbols-outlined text-primary mr-md">payments</span>
+<div class="flex-1">
+<p class="font-label-lg text-on-surface">Dinheiro</p>
+<p class="text-xs text-on-surface-variant">Pague ao receber</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-has-[:checked]:opacity-100">check_circle</span>
+</label>
+</div>
+</section>
+</form>
+</main>
+<!-- Bottom Bar Action -->
+<div class="fixed bottom-0 w-full z-50 bg-surface shadow-[0_-4px_24px_rgba(0,0,0,0.06)] p-md pb-safe">
+<div class="max-w-lg mx-auto flex flex-col gap-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-lg text-on-surface-variant">Total do Pedido</span>
+<span class="font-price-display text-price-display text-primary">R$ 54,90</span>
+</div>
+<button class="whatsapp-btn w-full bg-[#25D366] text-white py-4 rounded-full flex items-center justify-center gap-sm font-headline-sm shadow-lg hover:brightness-110">
+<svg class="w-7 h-7 fill-current" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+</svg>
+<span>Enviar pedido pelo WhatsApp</span>
+</button>
+</div>
+</div>
+<script>
+        function setMethod(method) {
+            const deliveryTab = document.getElementById('delivery-tab');
+            const pickupTab = document.getElementById('pickup-tab');
+            const addressFields = document.getElementById('address-fields');
+            const mapPreview = document.getElementById('map-preview');
+
+            if (method === 'delivery') {
+                deliveryTab.classList.add('active-tab');
+                deliveryTab.classList.remove('text-on-surface-variant');
+                pickupTab.classList.remove('active-tab');
+                pickupTab.classList.add('text-on-surface-variant');
+                
+                addressFields.style.display = 'block';
+                mapPreview.style.display = 'block';
+                
+                // Animating appearance
+                addressFields.classList.add('animate-fade-in');
+            } else {
+                pickupTab.classList.add('active-tab');
+                pickupTab.classList.remove('text-on-surface-variant');
+                deliveryTab.classList.remove('active-tab');
+                deliveryTab.classList.add('text-on-surface-variant');
+                
+                addressFields.style.display = 'none';
+                mapPreview.style.display = 'none';
+            }
+        }
+
+        // Simple scale effect for interaction on inputs
+        const inputs = document.querySelectorAll('input, label');
+        inputs.forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.99)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</body></html>

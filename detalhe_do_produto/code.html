@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#feb700",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline": "#8f6f6e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-surface": "#313030",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#bb162c",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#271900",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary-fixed-variant": "#753400",
+                    "primary": "#b7122a",
+                    "on-secondary-container": "#6b4b00",
+                    "inverse-primary": "#ffb3b1",
+                    "secondary-fixed": "#ffdea8",
+                    "on-primary-container": "#fffbff",
+                    "outline-variant": "#e4bebc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-high": "#eae7e7",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed-variant": "#92001c",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary": "#7c5800",
+                    "on-tertiary-fixed": "#321200",
+                    "tertiary-fixed": "#ffdbc8",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed-dim": "#ffba20",
+                    "primary-container": "#db313f",
+                    "tertiary-container": "#bb5800",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface": "#1c1b1b",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed-dim": "#ffb68b",
+                    "tertiary": "#954500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "4px",
+                    "container-max": "1200px",
+                    "sm": "16px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "price-display": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "price-display": ["22px", {"lineHeight": "22px", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .quantity-btn:active { transform: scale(0.9); }
+        .add-to-cart-btn:active { transform: scale(0.98); }
+        
+        .glass-header {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center">
+<!-- Hero Section -->
+<header class="relative w-full max-w-container-max h-[45vh] md:h-[60vh] overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="A professional high-resolution food photography shot of a gourmet artisan burger. The burger features a toasted brioche bun, a thick juicy wagyu beef patty, melted aged cheddar cheese dripping down the sides, crisp green lettuce, and heirloom tomato slices. The lighting is warm and dramatic, highlighting the textures of the meat and the sheen of the bun, set against a dark, moody rustic wooden background with soft bokeh. The overall aesthetic is appetizing, premium, and energetic." role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoeeLdfKGM59OuYf56EKlQn4gJH0Ag49hvZq7oShJOvecIMUisY3l6gViA313goxhLEQLeGMSFWFRuiDICh7Wlev1tSQmTxW1RlQk9CWxEbbSNKESFtjU0pF2eu9owA6joRNahqpbkarEwlxM83GNPweLGOzQn_eKnOCb8qzFPUA66FGgejSM4ExPMPKOb9CVl-j9-RndykRwAk8N0OAChkQP4Rs3fWqhnn4Y3_BeCkV8cSmKqFu7_Mg')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+</div>
+<!-- Top Controls -->
+<nav class="absolute top-0 left-0 right-0 p-md flex justify-between items-center z-10">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md shadow-lg text-primary transition-all hover:bg-surface active:scale-90" onclick="history.back()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">arrow_back</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md shadow-lg text-primary transition-all hover:bg-surface active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">favorite</span>
+</button>
+</nav>
+</header>
+<!-- Content Canvas -->
+<main class="w-full max-w-container-max bg-surface rounded-t-[32px] -mt-12 relative z-10 px-md pt-lg pb-[120px] shadow-2xl">
+<div class="max-w-3xl mx-auto">
+<!-- Product Header -->
+<section class="mb-lg">
+<div class="flex justify-between items-start gap-md mb-xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Classic Double Smash</h1>
+<div class="flex items-center gap-xs bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg">4.9</span>
+</div>
+</div>
+<div class="flex gap-xs mb-sm">
+<span class="px-sm py-1 bg-surface-container-high text-on-surface-variant rounded-full font-label-md text-label-md">Artesanal</span>
+<span class="px-sm py-1 bg-surface-container-high text-on-surface-variant rounded-full font-label-md text-label-md">Mais Pedido</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Dois blends de 100g de carne bovina premium, smashados na chapa com cebola, queijo cheddar legítimo derretido, maionese artesanal da casa e picles em um pão de brioche amanteigado selado.
+                </p>
+<div class="mt-md font-price-display text-price-display text-primary">R$ 38,90</div>
+</section>
+<!-- Customization Section: Adicionais -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-sm border-b border-outline-variant pb-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Adicionais Extras</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider">Opcional</span>
+</div>
+<div class="space-y-sm">
+<!-- Additional Item 1 -->
+<label class="flex items-center justify-between p-md bg-white border border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-md">
+<input class="w-6 h-6 rounded-lg text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface group-hover:text-primary transition-colors">Bacon Crocante</p>
+<p class="font-label-md text-label-md text-on-surface-variant">+2 fatias defumadas</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">+ R$ 6,00</span>
+</label>
+<!-- Additional Item 2 -->
+<label class="flex items-center justify-between p-md bg-white border border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-md">
+<input class="w-6 h-6 rounded-lg text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface group-hover:text-primary transition-colors">Queijo Cheddar Extra</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Mais cremosidade</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">+ R$ 4,50</span>
+</label>
+<!-- Additional Item 3 -->
+<label class="flex items-center justify-between p-md bg-white border border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-md">
+<input class="w-6 h-6 rounded-lg text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface group-hover:text-primary transition-colors">Ovo Estalado</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Gema mole</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">+ R$ 3,00</span>
+</label>
+</div>
+</section>
+<!-- Observation Field -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-sm border-b border-outline-variant pb-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Alguma observação?</h2>
+</div>
+<textarea class="w-full h-32 p-md bg-surface-container border-2 border-transparent rounded-xl focus:bg-white focus:border-primary focus:ring-0 transition-all text-body-md resize-none" placeholder="Ex: Tirar cebola, ponto da carne mal passado, etc."></textarea>
+</section>
+<!-- Quantity Selector -->
+<section class="flex items-center justify-between mb-lg p-md bg-surface-container-low rounded-2xl">
+<span class="font-label-lg text-label-lg text-on-surface">Quantidade</span>
+<div class="flex items-center gap-md bg-white rounded-full p-1 border border-outline-variant shadow-sm">
+<button class="quantity-btn w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-all text-on-surface" onclick="decrementQty()">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm min-w-[2ch] text-center" id="qty-value">1</span>
+<button class="quantity-btn w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary shadow-md transition-all" onclick="incrementQty()">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="fixed bottom-0 left-0 right-0 p-md glass-header border-t border-outline-variant/30 flex justify-center z-[50]">
+<div class="w-full max-w-3xl">
+<button class="add-to-cart-btn w-full py-md bg-[#E23744] hover:bg-primary text-on-primary rounded-full font-headline-sm text-headline-sm shadow-xl shadow-primary/20 flex items-center justify-center gap-md transition-all duration-300">
+<span>Adicionar ao carrinho</span>
+<div class="w-[1px] h-6 bg-on-primary/30"></div>
+<span>R$ 38,90</span>
+</button>
+</div>
+</footer>
+<script>
+        let quantity = 1;
+        const qtyDisplay = document.getElementById('qty-value');
+
+        function incrementQty() {
+            quantity++;
+            qtyDisplay.innerText = quantity;
+        }
+
+        function decrementQty() {
+            if (quantity > 1) {
+                quantity--;
+                qtyDisplay.innerText = quantity;
+            }
+        }
+
+        // Intersection Observer for header effect
+        const footer = document.querySelector('footer');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            if(scrollPos > 100) {
+                footer.classList.add('shadow-[0_-8px_32px_rgba(0,0,0,0.1)]');
+            } else {
+                footer.classList.remove('shadow-[0_-8px_32px_rgba(0,0,0,0.1)]');
+            }
+        });
+    </script>
+</body></html>

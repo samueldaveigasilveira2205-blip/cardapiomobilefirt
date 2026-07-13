@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SNACK BAR - Cardápio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#feb700",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline": "#8f6f6e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-surface": "#313030",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#bb162c",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#271900",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary-fixed-variant": "#753400",
+                    "primary": "#b7122a",
+                    "on-secondary-container": "#6b4b00",
+                    "inverse-primary": "#ffb3b1",
+                    "secondary-fixed": "#ffdea8",
+                    "on-primary-container": "#fffbff",
+                    "outline-variant": "#e4bebc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-high": "#eae7e7",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed-variant": "#92001c",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary": "#7c5800",
+                    "on-tertiary-fixed": "#321200",
+                    "tertiary-fixed": "#ffdbc8",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed-dim": "#ffba20",
+                    "primary-container": "#db313f",
+                    "tertiary-container": "#bb5800",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface": "#1c1b1b",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed-dim": "#ffb68b",
+                    "tertiary": "#954500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "4px",
+                    "container-max": "1200px",
+                    "sm": "16px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "price-display": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "price-display": ["22px", {"lineHeight": "22px", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-40">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-md py-sm w-full fixed top-0 z-50 bg-surface dark:bg-on-background shadow-sm">
+<div class="flex items-center gap-xs">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-high transition-colors rounded-full">menu</button>
+<h1 class="font-headline-xl text-headline-xl text-primary dark:text-primary-fixed-dim tracking-tighter">SNACK BAR</h1>
+</div>
+<div class="flex items-center gap-xs">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-high transition-colors rounded-full">search</button>
+</div>
+</header>
+<main class="pt-24 px-md max-w-container-max mx-auto">
+<!-- Search & Welcome -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-headline-md mb-xs">Bateu a fome? 🍔</h2>
+<p class="font-body-md text-on-surface-variant mb-md">Escolha seu lanche favorito e receba rapidinho.</p>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-outline-variant bg-surface focus:border-primary focus:ring-0 transition-colors font-body-md" placeholder="O que você quer comer hoje?" type="text"/>
+</div>
+</section>
+<!-- Category Navigation (NavigationDrawer style logic applied to horizontal scroll) -->
+<section class="mb-lg overflow-x-auto hide-scrollbar -mx-md px-md">
+<div class="flex gap-sm">
+<!-- Active Category -->
+<button class="flex items-center gap-xs bg-secondary-container text-on-secondary-container rounded-full px-sm py-xs transition-transform duration-300 scale-105 whitespace-nowrap">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lunch_dining</span>
+<span class="font-label-lg text-label-lg">Lanches</span>
+</button>
+<!-- Inactive Categories -->
+<button class="flex items-center gap-xs text-on-surface-variant hover:bg-surface-variant rounded-full px-sm py-xs transition-all whitespace-nowrap">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-lg text-label-lg">Porções</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:bg-surface-variant rounded-full px-sm py-xs transition-all whitespace-nowrap">
+<span class="material-symbols-outlined">local_bar</span>
+<span class="font-label-lg text-label-lg">Bebidas</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:bg-surface-variant rounded-full px-sm py-xs transition-all whitespace-nowrap">
+<span class="material-symbols-outlined">icecream</span>
+<span class="font-label-lg text-label-lg">Sobremesas</span>
+</button>
+</div>
+</section>
+<!-- Product Grid - Bento Style inspired -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface rounded-[32px] overflow-hidden shadow-[0_8px_24px_rgba(26,26,26,0.06)] hover:shadow-[0_12px_32px_rgba(26,26,26,0.12)] transition-all duration-300 group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A high-resolution, close-up photograph of a premium double cheeseburger with melting cheddar cheese, crispy bacon, and fresh lettuce. The burger sits on a rustic wooden board under warm, golden studio lighting that emphasizes the juicy texture of the meat and the glossy brioche bun. The background is a soft-focus modern restaurant setting with warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKkWCYk9eWffkcATbklkdmiTgWNIjkN7_qVK_leDTjs9zq2aL-I6Mo4zVPSCsVruk2iToAVJM8I8q9wqAXBnHvPpbvfXBOTz_m1gYIlMtxY3hj4tVtxdHxVLD1Tv6iKuJyIZFDw1T5a90qYcveUIzvdSGX6WolgcoKEj1_sIQhXMbLj-h31Nd3RS2AfnHnyrlyR8Bh1wfwyeVxuvS03fyYPC8os2ToDIro1qAasSAFnHJkj6p7xbPpTw"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">Mais Pedido</div>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">Smash Bacon Deluxe</h3>
+<span class="font-price-display text-price-display text-primary">R$ 38,90</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Pão brioche, dois burgers de 100g, cheddar duplo, bacon crocante e maionese artesanal da casa.</p>
+<div class="mt-sm flex justify-end">
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-[32px] overflow-hidden shadow-[0_8px_24px_rgba(26,26,26,0.06)] hover:shadow-[0_12px_32px_rgba(26,26,26,0.12)] transition-all duration-300 group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An appetizing overhead shot of a large portion of golden crispy french fries topped with melted cheddar cheese sauce and bits of smoked bacon bits. The fries are served in a modern black ceramic bowl on a clean light grey surface. The lighting is bright and airy, suggesting a clean and modern snack bar aesthetic with vibrant orange and red pops." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOqKddPzFeiMDox3soVzP3i9NZapWwhezZ1RGZllu7PYs7R3FLDRaAyspOxMg4zXqrI20ECtLkevzwKOHx1udvrfxjRUsAKpQxPxnyF5L9wXOJvqDbPE7FjG00TpLzsqSxknIdUP62W67SqZJTuCaxuE44JGQaLy367EJlYgp6nNrVeAgxyVVjMVfj3cHsl456JE9Ne_u6ihIqfrG6771XI-tE5URoUG7guAr2pnbp2E2asQVW0-dObg"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">Fritas com Cheddar</h3>
+<span class="font-price-display text-price-display text-primary">R$ 24,50</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Porção generosa de batatas palito crocantes com molho de cheddar cremoso e bacon bits.</p>
+<div class="mt-sm flex justify-end">
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-[32px] overflow-hidden shadow-[0_8px_24px_rgba(26,26,26,0.06)] hover:shadow-[0_12px_32px_rgba(26,26,26,0.12)] transition-all duration-300 group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A gourmet vegetarian burger featuring a thick grilled portobello mushroom and halloumi cheese, layered with avocado slices and sun-dried tomatoes. The bun is dusted with sesame seeds. The image is captured with professional food styling, utilizing a bright high-key lighting setup that makes the vibrant greens and reds pop against the neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeiEBvK_36HM1BevIslN9elUw0xTl2sU8pI6TF0WAgQzZ8UYT1bsiTYrYv8aUhvesRmXkxjQW0BlrB4_LWR8RQ1U_TtbqXp4I5VjKSI4zi-7jbDIF-BsDX7U2vFYrvthvBGYxwF9eXhWuQv6H6ksJpwjqMUwvfHzq9hVnEqjJG6zKJKRxsayuiLrE4qJbLFLwC9nun6jXhDNRqw4R4FujuFtm2d7QZJSHWRCToSnjWzI4Z8iYpBpLzdA"/>
+<div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">Vegetariano</div>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">Veggie Trufado</h3>
+<span class="font-price-display text-price-display text-primary">R$ 42,00</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Cogumelos selecionados, queijo coalho grelhado, rúcula fresca e azeite de trufas brancas.</p>
+<div class="mt-sm flex justify-end">
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-[32px] overflow-hidden shadow-[0_8px_24px_rgba(26,26,26,0.06)] hover:shadow-[0_12px_32px_rgba(26,26,26,0.12)] transition-all duration-300 group">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A tall glass of artisan chocolate milkshake topped with a massive swirl of whipped cream, chocolate drizzle, and colorful sprinkles. A red straw is inserted. The background is slightly blurred showing a vibrant, energetic modern diner interior with pops of primary red. Bright, high-contrast lighting makes the dessert look incredibly indulgent and fresh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQFt9pF1W811d_dNz02Z72Bcnngzw9kZm4yu94Bx9s6UHtNrGzk2cUINRx2TsZFeePL3PLS7B4GT_yEBwJaYTfGNNz3aTQFw5riT3X_Q4TYx5OKBMNvYAmYWW1V_yrFzV7PBb_fLvao-PME7MSkJ7R6vNHBg1P8DTWi0wWVdMKb6B1rBv7fCjr_OWQOJpWSGVojmjlmd65yv4swF1kxzH2oFdGmk-shnHvZC3ioayAIyPkYNTsh6Sk8Q"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">Shake de Nutella</h3>
+<span class="font-price-display text-price-display text-primary">R$ 22,90</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Bebida cremosa batida com Nutella original, sorvete de baunilha e chantilly artesanal.</p>
+<div class="mt-sm flex justify-end">
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Cart Summary Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 p-md pointer-events-none">
+<div class="max-w-container-max mx-auto pointer-events-auto">
+<div class="glass-panel flex items-center justify-between p-sm px-md rounded-full shadow-[0_-4px_24px_rgba(0,0,0,0.06)] border border-outline-variant/30">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-3xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-surface">2</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total do Carrinho</p>
+<p class="font-price-display text-price-display text-primary">R$ 63,40</p>
+</div>
+</div>
+<button class="bg-primary text-white font-label-lg text-label-lg px-xl py-3 rounded-full shadow-lg active:scale-95 transition-transform">
+                    Ver Carrinho
+                </button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Semantic Shell) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-sm py-xs pb-safe bg-surface dark:bg-on-background shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Pedidos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-md text-label-md">Carrinho</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for category buttons
+        const categoryButtons = document.querySelectorAll('section:nth-of-type(2) button');
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryButtons.forEach(b => {
+                    b.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'scale-105');
+                    b.classList.add('text-on-surface-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                btn.classList.add('bg-secondary-container', 'text-on-secondary-container', 'scale-105');
+                btn.classList.remove('text-on-surface-variant');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+
+        // Add to cart animation feedback
+        const addButtons = document.querySelectorAll('button .material-symbols-outlined:contains("add")').parentElement;
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('bg-secondary-container');
+                setTimeout(() => {
+                    this.classList.remove('bg-secondary-container');
+                }, 200);
+            });
+        });
+    </script>
+</body></html>
